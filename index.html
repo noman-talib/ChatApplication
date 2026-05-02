@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat Application</title>
+</head>
+<body>
+    <input type="text" id="MessageInput">
+    <button id="sendbutton" onclick="sendMessage(event)">Send Messages</button>
+    <div id="Messages"></div>
+    <script>
+        const username = prompt("Enter your username:")
+        const ws = new WebSocket(`ws://localhost:8000/ws/${username}`);
+        ws.onmessage = function(event){
+            const showmessages = document.getElementById("Messages")
+            showmessages.innerHTML += "<p>" + event.data + "</p>"
+        }
+        function sendMessage(event){
+            const input = document.getElementById("MessageInput")
+            ws.send(input.value)
+            input.value = ''
+        }
+    </script>
+</body>
+</html>
